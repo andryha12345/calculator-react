@@ -24,9 +24,9 @@ describe('calculator', () => {
     expect(() => divide(10, 0)).toThrow('нуль') 
   }) 
   
-  it('невідома операція кидає помилку', () => { 
-    expect(() => calculate('power', 2, 3)).toThrow('power') 
-  }) 
+  it('невідома операція кидає помилку', () => {
+  expect(() => calculate('unknown', 2, 3)).toThrow('unknown')
+  })
   
   // Один тест на кожен рядок таблиці 
   it.each([ 
