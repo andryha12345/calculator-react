@@ -44,7 +44,7 @@ jobs:
           path: ./dist
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy to GitHub Pages and Render
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -62,6 +62,11 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Deploy to Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
